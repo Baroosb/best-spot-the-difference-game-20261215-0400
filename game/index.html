@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror Harbor — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>MIRROR HARBOR</h1>
+        <p>Spot the difference · three painted scenes</p>
+      </div>
+    </div>
+    <nav id="levels" aria-label="Scenes">
+      <button data-level="0" class="level-btn active">1 · Harbor Dawn</button>
+      <button data-level="1" class="level-btn">2 · Night Market</button>
+      <button data-level="2" class="level-btn">3 · Observatory</button>
+    </nav>
+    <div class="stats">
+      <div class="stat big"><label>REMAINING</label><strong id="remaining">8</strong></div>
+      <div class="stat"><label>FOUND</label><strong id="found">0 / 8</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>STREAK</label><strong id="streak">×0</strong></div>
+      <div class="stat"><label>TIME</label><strong id="time">3:00</strong></div>
+    </div>
+  </header>
+  <div id="timer-track"><div id="timer-bar"></div></div>
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="tag original">ORIGINAL</span><span id="scene-name">Harbor Dawn</span></figcaption>
+      <canvas id="left" width="560" height="420" tabindex="0" aria-label="Original picture. Click a difference."></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="tag twin">THE TWIN</span><span id="diff-label">8 differences hide here</span></figcaption>
+      <canvas id="right" width="560" height="420" tabindex="0" aria-label="Twin picture. Click a difference."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="eyebrow" id="overlay-eyebrow">SCENE COMPLETE</p>
+        <h2 id="overlay-title">Every difference found!</h2>
+        <div id="stars">★★★</div>
+        <p id="overlay-text"></p>
+        <button id="overlay-btn">Next scene →</button>
+      </div>
+    </div>
+  </section>
+  <footer id="bottombar">
+    <div id="message">Click either picture where they differ. Careful — a wrong click costs 5 seconds.</div>
+    <div id="found-chips" aria-live="polite"></div>
+    <div class="controls">
+      <button id="hint-btn">💡 Hint <kbd>H</kbd></button>
+      <button id="restart-btn">↻ Restart <kbd>R</kbd></button>
+      <button id="sound-btn">♪ Sound <kbd>M</kbd></button>
+      <span class="keys">Mouse click · <kbd>←↑↓→</kbd> reticle · <kbd>Enter</kbd> mark · <kbd>Tab</kbd> switch picture</span>
+    </div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
